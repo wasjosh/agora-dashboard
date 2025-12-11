@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Agora",
+  "version": "1.0",
+  "description": "New tab dashboard",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "geolocation",
+    "tabs",
+    "contextMenus",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://hacker-news.firebaseio.com/*",
+    "https://zenquotes.io/*",
+    "https://openaccess-api.clevelandart.org/*",
+    "https://uselessfacts.jsph.pl/*",
+    "https://old.reddit.com/*",
+    "https://lemmy.world/*",
+    "https://gnews.io/*",
+    "https://dev.to/*",
+    "https://api.producthunt.com/*",
+    "https://api.rss2json.com/*",
+    "https://api.rss2json.com/*",
+    "https://api.opencagedata.com/*",
+    "https://tastedive.com/*",
+    "https://*.glencoco.com/*",
+    "https://www.google.com/maps/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.glencoco.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": true  
+    },
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["maps-content.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ]
+}
